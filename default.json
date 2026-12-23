@@ -1,13 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Base for every repo: recommended config, minor/patch automerge, majors manual.",
+  "description": "Base for every repo: recommended config, a week's wait on new releases, minor/patch automerge, majors manual.",
   "extends": ["config:recommended"],
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     { "matchUpdateTypes": ["minor", "patch", "pin", "digest"], "automerge": true },
     { "matchUpdateTypes": ["major"], "automerge": false },
     {
       "description": "Own packages ship from repos we control, so a release-age wait only delays them.",
-      "matchPackageNames": ["@bendrucker/**"],
+      "matchPackageNames": ["@bendrucker/**", "bendrucker/**", "github.com/bendrucker/**"],
       "minimumReleaseAge": null
     }
   ]
